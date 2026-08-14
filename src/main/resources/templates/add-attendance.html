@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Add Attendance</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 30px;
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            color: #1f2937;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,.10);
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            gap: 15px;
+        }
+
+        h1 {
+            margin: 0;
+            color: #172554;
+        }
+
+        .back {
+            padding: 11px 18px;
+            background: #374151;
+            color: white;
+            text-decoration: none;
+            border-radius: 7px;
+            font-weight: bold;
+        }
+
+        .alert {
+            padding: 13px;
+            margin-bottom: 20px;
+            border-radius: 7px;
+            font-weight: bold;
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label.title {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #d1d5db;
+            border-radius: 7px;
+            font-size: 15px;
+        }
+
+        input:focus,
+        select:focus {
+            outline: none;
+            border-color: #2563eb;
+        }
+
+        .course-section {
+            margin-top: 25px;
+            padding: 20px;
+            background: #f9fafb;
+            border: 1px solid #e5e7eb;
+            border-radius: 10px;
+        }
+
+        .course-title {
+            font-size: 20px;
+            font-weight: bold;
+            color: #172554;
+        }
+
+        .course-subtitle {
+            color: #64748b;
+            margin: 8px 0 15px;
+            font-size: 14px;
+        }
+
+        .course-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            max-height: 550px;
+            overflow-y: auto;
+            padding: 5px;
+        }
+
+        .course-card {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px;
+            background: white;
+            border: 2px solid #e5e7eb;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .course-card:hover,
+        .course-card.selected {
+            border-color: #2563eb;
+            background: #eff6ff;
+        }
+
+        .course-card input {
+            width: 20px;
+            height: 20px;
+        }
+
+        .course-info {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .course-code {
+            color: #2563eb;
+            font-weight: bold;
+        }
+
+        .course-name {
+            color: #374151;
+            font-size: 14px;
+        }
+
+        .selected-course {
+            margin-top: 15px;
+            padding: 13px;
+            background: #eef2ff;
+            color: #3730a3;
+            border-radius: 7px;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 12px;
+            margin-top: 25px;
+        }
+
+        .save-btn {
+            flex: 1;
+            padding: 14px;
+            border: none;
+            border-radius: 7px;
+            background: #2563eb;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .cancel-btn {
+            padding: 14px 25px;
+            background: #e5e7eb;
+            color: #374151;
+            text-decoration: none;
+            border-radius: 7px;
+            font-weight: bold;
+        }
+
+        @media(max-width:700px) {
+
+            body {
+                padding: 15px;
+            }
+
+            .container {
+                padding: 20px;
+            }
+
+            .header {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .back {
+                text-align: center;
+            }
+
+            .course-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .buttons {
+                flex-direction: column;
+            }
+
+            .cancel-btn {
+                text-align: center;
+            }
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+
+        <h1>Add Attendance</h1>
+
+        <a th:href="@{/attendance}"
+           class="back">
+            ← Back to Attendance
+        </a>
+
+    </div>
+
+
+    <div class="alert"
+         th:if="${error != null}"
+         th:text="${error}">
+    </div>
+
+
+    <form id="attendanceForm"
+          th:action="@{/attendance/add}"
+          th:object="${attendance}"
+          method="post">
+
+
+        <div class="form-group">
+
+            <label class="title"
+                   for="studentId">
+                Student Roll No
+            </label>
+
+            <input type="number"
+                   id="studentId"
+                   th:field="*{studentId}"
+                   min="1"
+                   required>
+
+        </div>
+
+
+        <div class="form-group">
+
+            <label class="title"
+                   for="studentName">
+                Student Name
+            </label>
+
+            <input type="text"
+                   id="studentName"
+                   th:field="*{studentName}"
+                   required>
+
+        </div>
+
+
+        <div class="form-group">
+
+            <label class="title"
+                   for="date">
+                Attendance Date
+            </label>
+
+            <input type="date"
+                   id="date"
+                   th:field="*{date}"
+                   required>
+
+        </div>
+
+
+        <div class="form-group">
+
+            <label class="title"
+                   for="status">
+                Attendance Status
+            </label>
+
+            <select id="status"
+                    th:field="*{status}"
+                    required>
+
+                <option value="">
+                    -- Select Status --
+                </option>
+
+                <option value="Present">
+                    Present
+                </option>
+
+                <option value="Absent">
+                    Absent
+                </option>
+
+                <option value="Late">
+                    Late
+                </option>
+
+            </select>
+
+        </div>
+
+
+        <div class="course-section">
+
+            <div class="course-title">
+                Select CSE Course
+            </div>
+
+            <div class="course-subtitle">
+                Select one course for this attendance record.
+            </div>
+
+            <div id="courseGrid"
+                 class="course-grid">
+            </div>
+
+            <div id="selectedCourse"
+                 class="selected-course">
+                Please select one course.
+            </div>
+
+        </div>
+
+
+        <input type="hidden"
+               id="courseCode"
+               th:field="*{courseCode}">
+
+        <input type="hidden"
+               id="courseName"
+               th:field="*{courseName}">
+
+
+        <div class="buttons">
+
+            <a th:href="@{/attendance}"
+               class="cancel-btn">
+                Cancel
+            </a>
+
+            <button type="submit"
+                    class="save-btn">
+                Save Attendance
+            </button>
+
+        </div>
+
+    </form>
+
+</div>
+
+
+<script>
+
+    /* =====================================================
+       CSE COURSES
+       ===================================================== */
+
+    const courses = [
+
+        ["SMSC001", "Introduction to Computer Science"],
+
+        ["SMSC002", "Programming Fundamentals"],
+
+        ["SMSC003", "Data Structures"],
+
+        ["SMSC004", "Object Oriented Programming"],
+
+        ["SMSC005", "Database Management Systems"],
+
+        ["SMSC006", "Operating Systems"],
+
+        ["SMSC007", "Computer Networks"],
+
+        ["SMSC008", "Software Engineering"],
+
+        ["SMSC009", "Web Development"],
+
+        ["SMSC010", "Java Programming"],
+
+        ["SMSC011", "Python Programming"],
+
+        ["SMSC012", "Artificial Intelligence"],
+
+        ["SMSC013", "Machine Learning"],
+
+        ["SMSC014", "Cloud Computing"],
+
+        ["SMSC015", "Cyber Security"],
+
+        ["SMSC016", "Computer Graphics"],
+
+        ["SMSC017", "Mobile Application Development"],
+
+        ["SMSC018", "Internet of Things"],
+
+        ["SMSC019", "Big Data Analytics"],
+
+        ["SMSC020", "DevOps"]
+
+    ];
+
+
+    /* =====================================================
+       GET HTML ELEMENTS
+       ===================================================== */
+
+    const courseGrid =
+        document.getElementById("courseGrid");
+
+    const courseCode =
+        document.getElementById("courseCode");
+
+    const courseName =
+        document.getElementById("courseName");
+
+    const selectedCourse =
+        document.getElementById("selectedCourse");
+
+
+    /* =====================================================
+       CREATE COURSE CARDS
+       ===================================================== */
+
+    courses.forEach(function(course) {
+
+        const code = course[0];
+
+        const name = course[1];
+
+
+        const label =
+            document.createElement("label");
+
+        label.className = "course-card";
+
+
+        label.innerHTML = `
+
+            <input type="radio"
+                   name="courseSelection"
+                   value="${code}"
+                   data-name="${name}">
+
+            <div class="course-info">
+
+                <span class="course-code">
+                    Course Code: ${code}
+                </span>
+
+                <span class="course-name">
+                    ${name}
+                </span>
+
+            </div>
+
+        `;
+
+
+        courseGrid.appendChild(label);
+
+    });
+
+
+    /* =====================================================
+       COURSE SELECTION
+       ===================================================== */
+
+    courseGrid.addEventListener(
+        "change",
+        function(event) {
+
+            if (
+                event.target.name !==
+                "courseSelection"
+            ) {
+                return;
+            }
+
+
+            const selected =
+                event.target;
+
+
+            const code =
+                selected.value;
+
+
+            const name =
+                selected.dataset.name;
+
+
+            /* Save values into hidden fields */
+
+            courseCode.value = code;
+
+            courseName.value = name;
+
+
+            /* Remove selected class */
+
+            document
+                .querySelectorAll(".course-card")
+                .forEach(function(card) {
+
+                    card.classList.remove(
+                        "selected"
+                    );
+
+                });
+
+
+            /* Add selected class */
+
+            selected
+                .closest(".course-card")
+                .classList.add("selected");
+
+
+            /* Display selected course */
+
+            selectedCourse.innerHTML =
+                "Selected Course: <strong>" +
+                code +
+                "</strong> - " +
+                name;
+
+        }
+    );
+
+
+    /* =====================================================
+       FORM VALIDATION
+       ===================================================== */
+
+    document
+        .getElementById("attendanceForm")
+        .addEventListener(
+            "submit",
+            function(event) {
+
+
+                /* Course validation */
+
+                if (
+                    !courseCode.value ||
+                    !courseName.value
+                ) {
+
+                    event.preventDefault();
+
+                    alert(
+                        "Please select one course."
+                    );
+
+                    return;
+
+                }
+
+
+                /* Student ID validation */
+
+                if (
+                    !document
+                        .getElementById("studentId")
+                        .value
+                ) {
+
+                    event.preventDefault();
+
+                    alert(
+                        "Please enter student roll number."
+                    );
+
+                    return;
+
+                }
+
+
+                /* Student name validation */
+
+                if (
+                    !document
+                        .getElementById("studentName")
+                        .value
+                        .trim()
+                ) {
+
+                    event.preventDefault();
+
+                    alert(
+                        "Please enter student name."
+                    );
+
+                    return;
+
+                }
+
+
+                /* Date validation */
+
+                if (
+                    !document
+                        .getElementById("date")
+                        .value
+                ) {
+
+                    event.preventDefault();
+
+                    alert(
+                        "Please select attendance date."
+                    );
+
+                    return;
+
+                }
+
+
+                /* Status validation */
+
+                if (
+                    !document
+                        .getElementById("status")
+                        .value
+                ) {
+
+                    event.preventDefault();
+
+                    alert(
+                        "Please select attendance status."
+                    );
+
+                    return;
+
+                }
+
+            }
+        );
+
+</script>
+
+</body>
+
+</html>

@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Login | Student Management System</title>
+
+    <link rel="stylesheet"
+          th:href="@{/style.css}">
+
+</head>
+
+
+<body class="auth-body">
+
+
+<div class="auth-container">
+
+
+    <!-- LEFT SIDE -->
+
+    <div class="auth-brand">
+
+        <div class="brand-logo">
+            🎓
+        </div>
+
+
+        <h1>
+            Student Management
+            <span>System</span>
+        </h1>
+
+
+        <p>
+            Manage students, teachers, courses,
+            attendance and academic performance
+            from one place.
+        </p>
+
+
+        <div class="auth-features">
+
+            <div>✓ Student Records</div>
+
+            <div>✓ Teacher Management</div>
+
+            <div>✓ Course Management</div>
+
+            <div>✓ Attendance Tracking</div>
+
+            <div>✓ Academic Performance</div>
+
+        </div>
+
+    </div>
+
+
+    <!-- RIGHT SIDE -->
+
+    <div class="auth-form-section">
+
+
+        <div class="auth-form">
+
+
+            <div class="mobile-logo">
+                🎓
+            </div>
+
+
+            <h2>
+                Welcome Back
+            </h2>
+
+
+            <p class="form-subtitle">
+                Sign in to access your dashboard
+            </p>
+
+
+            <!-- ERROR -->
+
+            <div class="alert error"
+                 th:if="${error}"
+                 th:text="${error}">
+            </div>
+
+
+            <!-- SUCCESS -->
+
+            <div class="alert success"
+                 th:if="${message}"
+                 th:text="${message}">
+            </div>
+
+
+            <form th:action="@{/login}"
+                  method="post">
+
+
+                <!-- USERNAME -->
+
+                <div class="input-group">
+
+                    <label>
+                        Username
+                    </label>
+
+
+                    <div class="input-wrapper">
+
+                        <span>👤</span>
+
+
+                        <input
+                                type="text"
+                                name="username"
+                                value="admin"
+                                readonly
+                                required>
+
+                    </div>
+
+                </div>
+
+
+                <!-- PASSWORD -->
+
+                <div class="input-group">
+
+                    <label>
+                        Password
+                    </label>
+
+
+                    <div class="input-wrapper">
+
+                        <span>🔒</span>
+
+
+                        <input
+                                type="password"
+                                name="password"
+                                placeholder="Enter your password"
+                                required>
+
+                    </div>
+
+                </div>
+
+
+                <!-- LOGIN BUTTON -->
+
+                <button
+                        class="auth-button"
+                        type="submit">
+
+                    Sign In
+
+                    <span>→</span>
+
+                </button>
+
+
+            </form>
+
+
+            <p class="register-link">
+
+                Don't have an account?
+
+                <a href="/register">
+                    Create Account
+                </a>
+
+            </p>
+
+
+        </div>
+
+    </div>
+
+</div>
+
+
+</body>
+
+</html>

@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Edit Marks</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background: linear-gradient(135deg, #eef2ff, #f8fafc);
+            min-height: 100vh;
+        }
+
+        /* MAIN CONTAINER */
+
+        .container {
+            width: 650px;
+            max-width: 94%;
+            margin: 50px auto;
+        }
+
+        /* CARD */
+
+        .card {
+            background: #ffffff;
+            padding: 35px 40px;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.10);
+            border: 1px solid #e5e7eb;
+        }
+
+        /* HEADER */
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .header-icon {
+            width: 60px;
+            height: 60px;
+            margin: 0 auto 15px;
+            border-radius: 50%;
+            background: #dbeafe;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+        }
+
+        h1 {
+            margin: 0;
+            color: #111827;
+            font-size: 28px;
+        }
+
+        .subtitle {
+            margin-top: 8px;
+            color: #6b7280;
+            font-size: 14px;
+        }
+
+        /* FORM */
+
+        form {
+            width: 100%;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #374151;
+            font-size: 14px;
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 13px 14px;
+            margin-bottom: 20px;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            font-size: 15px;
+            color: #111827;
+            background: #ffffff;
+            transition: all 0.2s ease;
+        }
+
+        input:hover,
+        select:hover {
+            border-color: #9ca3af;
+        }
+
+        input:focus,
+        select:focus {
+            outline: none;
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+        }
+
+        input[type="number"] {
+            appearance: textfield;
+        }
+
+        input[type="number"]::-webkit-inner-spin-button,
+        input[type="number"]::-webkit-outer-spin-button {
+            opacity: 1;
+        }
+
+        /* BUTTON AREA */
+
+        .buttons {
+            display: flex;
+            gap: 12px;
+            margin-top: 10px;
+        }
+
+        .update-btn,
+        .cancel-btn {
+            flex: 1;
+            min-height: 46px;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+
+        /* UPDATE BUTTON */
+
+        .update-btn {
+            background: #2563eb;
+            color: #ffffff;
+            border: none;
+        }
+
+        .update-btn:hover {
+            background: #1d4ed8;
+            transform: translateY(-1px);
+            box-shadow: 0 5px 12px rgba(37, 99, 235, 0.25);
+        }
+
+        .update-btn:active {
+            transform: translateY(0);
+        }
+
+        /* CANCEL BUTTON */
+
+        .cancel-btn {
+            background: #6b7280;
+            color: #ffffff;
+        }
+
+        .cancel-btn:hover {
+            background: #4b5563;
+            transform: translateY(-1px);
+            box-shadow: 0 5px 12px rgba(107, 114, 128, 0.25);
+        }
+
+        /* HIDDEN ID */
+
+        input[type="hidden"] {
+            display: none;
+        }
+
+        /* MOBILE */
+
+        @media (max-width: 600px) {
+
+            .container {
+                margin: 25px auto;
+            }
+
+            .card {
+                padding: 25px 20px;
+            }
+
+            h1 {
+                font-size: 24px;
+            }
+
+            .buttons {
+                flex-direction: column;
+            }
+
+            .update-btn,
+            .cancel-btn {
+                width: 100%;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="card">
+
+        <div class="header">
+
+            <div class="header-icon">
+                ✏️
+            </div>
+
+            <h1>Edit Student Marks</h1>
+
+            <div class="subtitle">
+                Update the student's marks and subject details
+            </div>
+
+        </div>
+
+
+        <form th:action="@{/marks/update/{id}(id=${marks.id})}"
+              th:object="${marks}"
+              method="post">
+
+            <!-- EXISTING DATABASE ID -->
+            <input type="hidden"
+                   th:field="*{id}">
+
+            <!-- STUDENT ID -->
+            <label for="studentId">
+                Student ID
+            </label>
+
+            <input type="number"
+                   id="studentId"
+                   th:field="*{studentId}"
+                   min="1"
+                   required>
+
+
+            <!-- STUDENT NAME -->
+            <label for="studentName">
+                Student Name
+            </label>
+
+            <input type="text"
+                   id="studentName"
+                   th:field="*{studentName}"
+                   required>
+
+
+            <!-- SUBJECT -->
+            <label for="subject">
+                Subject
+            </label>
+
+            <select id="subject"
+                    th:field="*{subject}"
+                    required>
+
+                <option value="">
+                    -- Select Subject --
+                </option>
+
+                <option value="SMSC001 - Introduction to Computer Science">
+                    SMSC001 - Introduction to Computer Science
+                </option>
+
+                <option value="SMSC002 - Programming in C">
+                    SMSC002 - Programming in C
+                </option>
+
+                <option value="SMSC003 - Object Oriented Programming">
+                    SMSC003 - Object Oriented Programming
+                </option>
+
+                <option value="SMSC004 - Data Structures">
+                    SMSC004 - Data Structures
+                </option>
+
+                <option value="SMSC005 - Algorithms">
+                    SMSC005 - Algorithms
+                </option>
+
+                <option value="SMSC006 - Database Management Systems">
+                    SMSC006 - Database Management Systems
+                </option>
+
+                <option value="SMSC007 - Operating Systems">
+                    SMSC007 - Operating Systems
+                </option>
+
+                <option value="SMSC008 - Computer Networks">
+                    SMSC008 - Computer Networks
+                </option>
+
+                <option value="SMSC009 - Web Development">
+                    SMSC009 - Web Development
+                </option>
+
+                <option value="SMSC010 - Software Engineering">
+                    SMSC010 - Software Engineering
+                </option>
+
+                <option value="SMSC011 - Computer Organization and Architecture">
+                    SMSC011 - Computer Organization and Architecture
+                </option>
+
+                <option value="SMSC012 - Discrete Mathematics">
+                    SMSC012 - Discrete Mathematics
+                </option>
+
+                <option value="SMSC013 - Digital Logic Design">
+                    SMSC013 - Digital Logic Design
+                </option>
+
+                <option value="SMSC014 - Theory of Computation">
+                    SMSC014 - Theory of Computation
+                </option>
+
+                <option value="SMSC015 - Compiler Design">
+                    SMSC015 - Compiler Design
+                </option>
+
+                <option value="SMSC016 - Artificial Intelligence">
+                    SMSC016 - Artificial Intelligence
+                </option>
+
+                <option value="SMSC017 - Machine Learning">
+                    SMSC017 - Machine Learning
+                </option>
+
+                <option value="SMSC018 - Deep Learning">
+                    SMSC018 - Deep Learning
+                </option>
+
+                <option value="SMSC019 - Data Science">
+                    SMSC019 - Data Science
+                </option>
+
+                <option value="SMSC020 - Cloud Computing">
+                    SMSC020 - Cloud Computing
+                </option>
+
+                <option value="SMSC021 - Cyber Security">
+                    SMSC021 - Cyber Security
+                </option>
+
+                <option value="SMSC022 - Cryptography and Network Security">
+                    SMSC022 - Cryptography and Network Security
+                </option>
+
+                <option value="SMSC023 - Mobile Application Development">
+                    SMSC023 - Mobile Application Development
+                </option>
+
+                <option value="SMSC024 - Internet of Things">
+                    SMSC024 - Internet of Things
+                </option>
+
+                <option value="SMSC025 - Big Data Analytics">
+                    SMSC025 - Big Data Analytics
+                </option>
+
+                <option value="SMSC026 - Distributed Systems">
+                    SMSC026 - Distributed Systems
+                </option>
+
+                <option value="SMSC027 - Parallel Computing">
+                    SMSC027 - Parallel Computing
+                </option>
+
+                <option value="SMSC028 - Computer Graphics">
+                    SMSC028 - Computer Graphics
+                </option>
+
+                <option value="SMSC029 - Human Computer Interaction">
+                    SMSC029 - Human Computer Interaction
+                </option>
+
+                <option value="SMSC030 - Natural Language Processing">
+                    SMSC030 - Natural Language Processing
+                </option>
+
+                <option value="SMSC031 - Blockchain Technology">
+                    SMSC031 - Blockchain Technology
+                </option>
+
+                <option value="SMSC032 - DevOps">
+                    SMSC032 - DevOps
+                </option>
+
+                <option value="SMSC033 - Full Stack Development">
+                    SMSC033 - Full Stack Development
+                </option>
+
+                <option value="SMSC034 - Android Application Development">
+                    SMSC034 - Android Application Development
+                </option>
+
+                <option value="SMSC035 - Information Retrieval">
+                    SMSC035 - Information Retrieval
+                </option>
+
+                <option value="SMSC036 - Pattern Recognition">
+                    SMSC036 - Pattern Recognition
+                </option>
+
+                <option value="SMSC037 - Distributed Database Systems">
+                    SMSC037 - Distributed Database Systems
+                </option>
+
+                <option value="SMSC038 - Quantum Computing">
+                    SMSC038 - Quantum Computing
+                </option>
+
+                <option value="SMSC039 - Ethical Hacking">
+                    SMSC039 - Ethical Hacking
+                </option>
+
+                <option value="SMSC040 - Advanced Software Development">
+                    SMSC040 - Advanced Software Development
+                </option>
+
+            </select>
+
+
+            <!-- MARKS -->
+            <label for="marks">
+                Marks
+            </label>
+
+            <input type="number"
+                   id="marks"
+                   th:field="*{marks}"
+                   min="0"
+                   max="100"
+                   required>
+
+
+            <!-- BUTTONS -->
+            <div class="buttons">
+
+                <button type="submit"
+                        class="update-btn">
+                    Update Marks
+                </button>
+
+                <a th:href="@{/marks}"
+                   class="cancel-btn">
+                    Cancel
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>

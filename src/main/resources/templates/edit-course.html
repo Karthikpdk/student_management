@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Edit Course</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            background: linear-gradient(135deg, #eef4ff, #f8fafc);
+            color: #1e293b;
+        }
+
+        .navbar {
+            background: linear-gradient(135deg, #172554, #2563eb);
+            color: white;
+            padding: 20px 40px;
+            font-size: 23px;
+            font-weight: bold;
+        }
+
+        .navbar span {
+            display: block;
+            font-size: 13px;
+            opacity: .8;
+            margin-top: 4px;
+        }
+
+        .page {
+            max-width: 850px;
+            margin: 45px auto;
+            padding: 20px;
+        }
+
+        .back {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #2563eb;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .card {
+            background: white;
+            border-radius: 20px;
+            padding: 35px;
+            box-shadow: 0 8px 30px rgba(15,23,42,.08);
+        }
+
+        h1 {
+            margin: 0;
+            font-size: 30px;
+        }
+
+        .subtitle {
+            margin-top: 8px;
+            color: #64748b;
+            margin-bottom: 30px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 22px;
+        }
+
+        .full {
+            grid-column: 1 / -1;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 8px;
+            color: #334155;
+        }
+
+        select,
+        input {
+            width: 100%;
+            padding: 14px 15px;
+            border: 1px solid #dbe3ef;
+            border-radius: 10px;
+            outline: none;
+            background: white;
+            font-size: 15px;
+        }
+
+        select:focus,
+        input:focus {
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37,99,235,.1);
+        }
+
+        input[readonly] {
+            background: #f1f5f9;
+            color: #1d4ed8;
+            font-weight: bold;
+        }
+
+        .hint {
+            color: #64748b;
+            font-size: 12px;
+            margin-top: 7px;
+        }
+
+        .alert {
+            padding: 14px 17px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .error {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+            gap: 12px;
+        }
+
+        .left-buttons,
+        .right-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .cancel {
+            padding: 13px 22px;
+            background: #e2e8f0;
+            color: #334155;
+            text-decoration: none;
+            border-radius: 10px;
+            font-weight: bold;
+        }
+
+        .save {
+            padding: 13px 25px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        .delete {
+            padding: 13px 20px;
+            background: #fee2e2;
+            color: #dc2626;
+            border: none;
+            border-radius: 10px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        @media(max-width: 650px) {
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .full {
+                grid-column: auto;
+            }
+
+            .card {
+                padding: 22px;
+            }
+
+            .buttons {
+                flex-direction: column;
+            }
+
+            .left-buttons,
+            .right-buttons {
+                width: 100%;
+            }
+
+            .left-buttons > *,
+            .right-buttons > * {
+                flex: 1;
+                text-align: center;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="navbar">
+
+    Student Management
+
+    <span>
+        Course Administration
+    </span>
+
+</div>
+
+
+<div class="page">
+
+    <a th:href="@{/courses}"
+       class="back">
+
+        ← Back to Courses
+
+    </a>
+
+
+    <div class="card">
+
+        <h1>Edit Course</h1>
+
+        <p class="subtitle">
+            Update the selected course information.
+        </p>
+
+
+        <!-- ERROR -->
+
+        <div class="alert error"
+             th:if="${error}"
+             th:text="${error}">
+        </div>
+
+
+        <form th:action="@{/courses/update/{id}(id=${course.id})}"
+              th:object="${course}"
+              method="post"
+              onsubmit="return validateForm();">
+
+
+            <div class="form-grid">
+
+
+                <!-- COURSE -->
+
+                <div class="full">
+
+                    <label for="courseName">
+                        Course
+                    </label>
+
+                    <select id="courseName"
+                            th:field="*{courseName}"
+                            onchange="updateCourseCode()"
+                            required>
+
+                        <option value="">
+                            -- Select Course --
+                        </option>
+
+                        <option th:each="option : ${courseOptions}"
+                                th:value="${option.name}"
+                                th:text="${option.code + ' — ' + option.name}"
+                                th:attr="data-code=${option.code}">
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- COURSE CODE -->
+
+                <div>
+
+                    <label for="courseCode">
+                        Course Code
+                    </label>
+
+                    <input id="courseCode"
+                           type="text"
+                           th:field="*{courseCode}"
+                           readonly>
+
+                </div>
+
+
+                <!-- DURATION -->
+
+                <div>
+
+                    <label for="duration">
+                        Duration
+                    </label>
+
+                    <select id="duration"
+                            th:field="*{duration}"
+                            required>
+
+                        <option value="">
+                            -- Select Duration --
+                        </option>
+
+                        <option value="3 Months">
+                            3 Months
+                        </option>
+
+                        <option value="6 Months">
+                            6 Months
+                        </option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+
+            <div class="buttons">
+
+                <div class="left-buttons">
+
+                    <a th:href="@{/courses}"
+                       class="cancel">
+
+                        Cancel
+
+                    </a>
+
+                </div>
+
+
+                <div class="right-buttons">
+
+                    <button type="submit"
+                            class="save">
+
+                        Update Course
+
+                    </button>
+
+                    <button type="button"
+                            class="delete"
+                            onclick="deleteCourse()">
+
+                        Delete
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </form>
+
+
+        <!-- Hidden delete form -->
+
+        <form id="deleteForm"
+              th:action="@{/courses/delete/{id}(id=${course.id})}"
+              method="post">
+        </form>
+
+    </div>
+
+</div>
+
+
+<script>
+
+    function updateCourseCode() {
+
+        const select =
+            document.getElementById("courseName");
+
+        const selectedOption =
+            select.options[select.selectedIndex];
+
+        const code =
+            selectedOption.getAttribute("data-code");
+
+        const codeInput =
+            document.getElementById("courseCode");
+
+        if (code) {
+            codeInput.value = code;
+        }
+
+    }
+
+
+    function validateForm() {
+
+        const course =
+            document.getElementById("courseName").value;
+
+        const code =
+            document.getElementById("courseCode").value;
+
+        const duration =
+            document.getElementById("duration").value;
+
+        if (!course) {
+
+            alert("Please select a course.");
+
+            return false;
+        }
+
+        if (!code) {
+
+            alert("Course code is missing.");
+
+            return false;
+        }
+
+        if (!duration) {
+
+            alert("Please select duration.");
+
+            return false;
+        }
+
+        return true;
+    }
+
+
+    function deleteCourse() {
+
+        const confirmed = confirm(
+            "Are you sure you want to delete this course?\n\n" +
+            "This action cannot be undone."
+        );
+
+        if (confirmed) {
+
+            document
+                .getElementById("deleteForm")
+                .submit();
+
+        }
+
+    }
+
+</script>
+
+</body>
+
+</html>

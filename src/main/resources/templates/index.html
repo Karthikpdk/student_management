@@ -1,0 +1,1246 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard | Student Management System</title>
+
+    <link rel="stylesheet"
+          th:href="@{/style.css}">
+
+    <style>
+
+        /* =====================================================
+           NOTIFICATION
+           ===================================================== */
+
+        .notification {
+            position: relative;
+            cursor: pointer;
+        }
+
+        .notification:hover .notification-tooltip {
+            display: block;
+        }
+
+        .notification-tooltip {
+            display: none;
+
+            position: absolute;
+
+            top: 38px;
+            right: 0;
+
+            width: 180px;
+
+            background: #ffffff;
+
+            color: #172033;
+
+            padding: 12px 16px;
+
+            border-radius: 10px;
+
+            box-shadow:
+                0 10px 30px
+                rgba(0, 0, 0, 0.15);
+
+            font-size: 13px;
+
+            z-index: 1000;
+
+            white-space: nowrap;
+        }
+
+
+        /* =====================================================
+           PROFILE AREA
+           ===================================================== */
+
+        .top-profile {
+            position: relative;
+
+            cursor: pointer;
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 10px;
+
+            user-select: none;
+        }
+
+
+        /* =====================================================
+           PROFILE CLICK AREA
+           ===================================================== */
+
+        .profile-click-area {
+            display: flex;
+
+            align-items: center;
+
+            gap: 10px;
+
+            cursor: pointer;
+        }
+
+
+        /* =====================================================
+           PROFILE DROPDOWN
+           ===================================================== */
+
+        .profile-dropdown {
+            display: none;
+
+            position: absolute;
+
+            top: calc(100% + 10px);
+
+            right: 0;
+
+            width: 230px;
+
+            background: #ffffff;
+
+            border-radius: 14px;
+
+            padding: 8px;
+
+            box-shadow:
+                0 15px 40px
+                rgba(0, 0, 0, 0.15);
+
+            z-index: 9999;
+        }
+
+
+        /*
+         * Dropdown remains visible after clicking
+         * Administrator/profile area.
+         */
+
+        .top-profile.open .profile-dropdown {
+            display: block;
+        }
+
+
+        /* =====================================================
+           INVISIBLE BRIDGE
+           Prevents dropdown from disappearing while
+           moving cursor from Admin to dropdown.
+           ===================================================== */
+
+        .profile-dropdown::before {
+            content: "";
+
+            position: absolute;
+
+            top: -12px;
+
+            right: 0;
+
+            width: 100%;
+
+            height: 12px;
+        }
+
+
+        /* =====================================================
+           PROFILE HEADER
+           ===================================================== */
+
+        .profile-dropdown-header {
+            padding: 12px 14px;
+
+            border-bottom: 1px solid #edf0f5;
+
+            margin-bottom: 5px;
+        }
+
+        .profile-dropdown-header strong {
+            display: block;
+
+            color: #172033;
+
+            font-size: 14px;
+        }
+
+        .profile-dropdown-header small {
+            display: block;
+
+            margin-top: 3px;
+
+            color: #7b8497;
+
+            font-size: 12px;
+        }
+
+
+        /* =====================================================
+           PROFILE LINKS
+           ===================================================== */
+
+        .profile-dropdown a {
+            display: flex;
+
+            align-items: center;
+
+            gap: 10px;
+
+            padding: 11px 13px;
+
+            border-radius: 9px;
+
+            color: #344054;
+
+            font-size: 14px;
+
+            text-decoration: none;
+
+            transition: 0.2s ease;
+        }
+
+        .profile-dropdown a:hover {
+            background: #f5f7fb;
+
+            color: #4f46e5;
+        }
+
+
+        /* =====================================================
+           LOGOUT HOVER
+           ===================================================== */
+
+        .profile-dropdown a.logout-link:hover {
+            background: #fff1f1;
+
+            color: #dc2626;
+        }
+
+
+        /* =====================================================
+           PROFILE ARROW
+           ===================================================== */
+
+        .profile-arrow {
+            margin-left: 5px;
+
+            font-size: 11px;
+
+            color: #7b8497;
+
+            transition: transform 0.2s ease;
+        }
+
+        .top-profile.open .profile-arrow {
+            transform: rotate(180deg);
+        }
+
+
+        /* =====================================================
+           PROFILE NAME
+           ===================================================== */
+
+        .profile-name {
+            display: flex;
+
+            flex-direction: column;
+
+            gap: 2px;
+        }
+
+        .profile-name strong {
+            font-size: 14px;
+
+            color: #172033;
+        }
+
+        .profile-name small {
+            font-size: 12px;
+
+            color: #7b8497;
+        }
+
+
+        /* =====================================================
+           MOBILE
+           ===================================================== */
+
+        @media (max-width: 600px) {
+
+            .profile-dropdown {
+                right: 0;
+
+                width: 220px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body class="dashboard-body">
+
+
+<!-- =========================================================
+     SIDEBAR
+     ========================================================= -->
+
+<aside class="sidebar">
+
+
+    <!-- SIDEBAR LOGO -->
+
+    <div class="sidebar-logo">
+
+        <div class="logo-icon">
+            🎓
+        </div>
+
+        <div>
+
+            <strong>
+                Student
+            </strong>
+
+            <span>
+                Management
+            </span>
+
+        </div>
+
+    </div>
+
+
+    <!-- SIDEBAR MENU -->
+
+    <div class="sidebar-menu">
+
+
+        <p class="menu-title">
+            MAIN MENU
+        </p>
+
+
+        <!-- DASHBOARD -->
+
+        <a href="/dashboard"
+           class="menu-item active">
+
+            <span>
+                ▦
+            </span>
+
+            Dashboard
+
+        </a>
+
+
+        <!-- STUDENTS -->
+
+        <a href="/students"
+           class="menu-item">
+
+            <span>
+                👨‍🎓
+            </span>
+
+            Students
+
+        </a>
+
+
+        <!-- TEACHERS -->
+
+        <a href="/teachers"
+           class="menu-item">
+
+            <span>
+                👨‍🏫
+            </span>
+
+            Teachers
+
+        </a>
+
+
+        <!-- COURSES -->
+
+        <a href="/courses"
+           class="menu-item">
+
+            <span>
+                📚
+            </span>
+
+            Courses
+
+        </a>
+
+
+        <!-- ATTENDANCE -->
+
+        <a href="/attendance"
+           class="menu-item">
+
+            <span>
+                ✓
+            </span>
+
+            Attendance
+
+        </a>
+
+
+        <!-- MARKS -->
+
+        <a href="/marks"
+           class="menu-item">
+
+            <span>
+                ▤
+            </span>
+
+            Marks & Results
+
+        </a>
+
+
+        <!-- ACCOUNT -->
+
+        <p class="menu-title bottom-title">
+            ACCOUNT
+        </p>
+
+
+        <!-- LOGOUT -->
+
+        <a href="/logout"
+           class="menu-item logout">
+
+            <span>
+                ↪
+            </span>
+
+            Logout
+
+        </a>
+
+    </div>
+
+</aside>
+
+
+<!-- =========================================================
+     MAIN
+     ========================================================= -->
+
+<main class="main-content">
+
+
+    <!-- =====================================================
+         TOP BAR
+         ===================================================== -->
+
+    <header class="topbar">
+
+
+        <!-- TITLE -->
+
+        <div>
+
+            <h3>
+                Student Management System
+            </h3>
+
+            <p>
+                Academic administration dashboard
+            </p>
+
+        </div>
+
+
+        <!-- =================================================
+             TOP RIGHT
+             ================================================= -->
+
+        <div class="topbar-right">
+
+
+            <!-- =============================================
+                 NOTIFICATION
+                 ============================================= -->
+
+            <div class="notification">
+
+                🔔
+
+                <div class="notification-tooltip">
+
+                    No notifications
+
+                </div>
+
+            </div>
+
+
+            <!-- =============================================
+                 PROFILE
+                 ============================================= -->
+
+            <div class="top-profile"
+                 id="profileMenu">
+
+
+                <!-- PROFILE CLICK AREA -->
+
+                <div class="profile-click-area"
+                     id="profileClick">
+
+
+                    <!-- PROFILE ICON -->
+
+                    <div class="profile-circle small">
+
+                        👤
+
+                    </div>
+
+
+                    <!-- NAME -->
+
+                    <div class="profile-name">
+
+
+                        <!-- REGISTERED FULL NAME -->
+
+                        <strong
+                                th:text="${session.loggedInUser.name}">
+
+                            Administrator
+
+                        </strong>
+
+
+                        <!-- ROLE -->
+
+                        <small>
+
+                            Admin
+
+                        </small>
+
+                    </div>
+
+
+                    <!-- ARROW -->
+
+                    <span class="profile-arrow">
+
+                        ▼
+
+                    </span>
+
+
+                </div>
+
+
+                <!-- =========================================
+                     PROFILE DROPDOWN
+                     ========================================= -->
+
+                <div class="profile-dropdown"
+                     id="profileDropdown">
+
+
+                    <!-- PROFILE INFORMATION -->
+
+                    <div class="profile-dropdown-header">
+
+
+                        <!-- DATABASE NAME -->
+
+                        <strong
+                                th:text="${session.loggedInUser.name}">
+
+                            Administrator
+
+                        </strong>
+
+
+                        <!-- DATABASE EMAIL -->
+
+                        <small
+                                th:text="${session.loggedInUser.email}">
+
+                            admin@example.com
+
+                        </small>
+
+                    </div>
+
+
+                    <!-- =====================================
+                         MY PROFILE
+                         ===================================== -->
+
+                    <a href="/profile">
+
+                        <span>
+                            👤
+                        </span>
+
+                        <span>
+                            My Profile
+                        </span>
+
+                    </a>
+
+
+                    <!-- =====================================
+                         CHANGE PASSWORD
+                         ===================================== -->
+
+                    <a href="/change-password">
+
+                        <span>
+                            🔒
+                        </span>
+
+                        <span>
+                            Change Password
+                        </span>
+
+                    </a>
+
+
+                    <!-- =====================================
+                         LOGOUT
+                         ===================================== -->
+
+                    <a href="/logout"
+                       class="logout-link">
+
+                        <span>
+                            ↪
+                        </span>
+
+                        <span>
+                            Logout
+                        </span>
+
+                    </a>
+
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- =====================================================
+         DASHBOARD PAGE
+         ===================================================== -->
+
+    <section class="dashboard-page">
+
+
+        <!-- =================================================
+             WELCOME
+             ================================================= -->
+
+        <div class="welcome-banner">
+
+
+            <div>
+
+
+                <p class="welcome-small">
+
+                    WELCOME BACK 👋
+
+                </p>
+
+
+                <h1>
+
+                    Welcome to Student
+                    Management System
+
+                </h1>
+
+
+                <p>
+
+                    Manage students, teachers, courses,
+                    attendance and academic performance
+                    from one centralized system.
+
+                </p>
+
+
+            </div>
+
+
+            <div class="welcome-icon">
+
+                🎓
+
+            </div>
+
+
+        </div>
+
+
+        <!-- =================================================
+             STATISTICS
+
+             Attendance Records has been REMOVED.
+             ================================================= -->
+
+        <div class="stats-grid">
+
+
+            <!-- =============================================
+                 STUDENTS
+                 ============================================= -->
+
+            <div class="stat-card">
+
+
+                <div class="stat-icon students-icon">
+
+                    👨‍🎓
+
+                </div>
+
+
+                <div>
+
+                    <span>
+                        Total Students
+                    </span>
+
+
+                    <strong
+                            th:text="${studentCount}">
+
+                        0
+
+                    </strong>
+
+
+                    <small>
+                        Registered students
+                    </small>
+
+                </div>
+
+            </div>
+
+
+            <!-- =============================================
+                 TEACHERS
+                 ============================================= -->
+
+            <div class="stat-card">
+
+
+                <div class="stat-icon teacher-icon">
+
+                    👨‍🏫
+
+                </div>
+
+
+                <div>
+
+                    <span>
+                        Total Teachers
+                    </span>
+
+
+                    <strong
+                            th:text="${teacherCount}">
+
+                        0
+
+                    </strong>
+
+
+                    <small>
+                        Active teachers
+                    </small>
+
+                </div>
+
+            </div>
+
+
+            <!-- =============================================
+                 COURSES
+                 ============================================= -->
+
+            <div class="stat-card">
+
+
+                <div class="stat-icon courses-icon">
+
+                    📚
+
+                </div>
+
+
+                <div>
+
+                    <span>
+                        Total Courses Registered
+                    </span>
+
+
+                    <strong
+                            th:text="${totalCourses}">
+
+                        0
+
+                    </strong>
+
+
+                    <small>
+                        Registered courses
+                    </small>
+
+                </div>
+
+            </div>
+
+
+            <!-- =============================================
+                 MARKS
+                 ============================================= -->
+
+            <div class="stat-card">
+
+
+                <div class="stat-icon marks-icon">
+
+                    ▤
+
+                </div>
+
+
+                <div>
+
+                    <span>
+                        Academic Records
+                    </span>
+
+
+                    <strong
+                            th:text="${marksCount}">
+
+                        0
+
+                    </strong>
+
+
+                    <small>
+                        Marks recorded
+                    </small>
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+
+        <!-- =================================================
+             MANAGEMENT HEADING
+             ================================================= -->
+
+        <div class="section-heading">
+
+
+            <div>
+
+                <h2>
+                    Management
+                </h2>
+
+
+                <p>
+                    Access and manage your academic records
+                </p>
+
+            </div>
+
+
+        </div>
+
+
+        <!-- =================================================
+             MANAGEMENT GRID
+             ================================================= -->
+
+        <div class="management-grid">
+
+
+            <!-- =============================================
+                 STUDENTS
+                 ============================================= -->
+
+            <div class="management-card">
+
+
+                <div class="management-top">
+
+
+                    <div class="management-icon blue">
+
+                        👨‍🎓
+
+                    </div>
+
+
+                    <span class="arrow">
+
+                        →
+
+                    </span>
+
+
+                </div>
+
+
+                <h3>
+                    Student Management
+                </h3>
+
+
+                <p>
+
+                    Add, update, view and manage all
+                    student information.
+
+                </p>
+
+
+                <a href="/students">
+
+                    Manage Students →
+
+                </a>
+
+
+            </div>
+
+
+            <!-- =============================================
+                 TEACHERS
+                 ============================================= -->
+
+            <div class="management-card">
+
+
+                <div class="management-top">
+
+
+                    <div class="management-icon purple">
+
+                        👨‍🏫
+
+                    </div>
+
+
+                    <span class="arrow">
+
+                        →
+
+                    </span>
+
+
+                </div>
+
+
+                <h3>
+                    Teacher Management
+                </h3>
+
+
+                <p>
+
+                    Manage teacher profiles, subjects
+                    and department information.
+
+                </p>
+
+
+                <a href="/teachers">
+
+                    Manage Teachers →
+
+                </a>
+
+
+            </div>
+
+
+            <!-- =============================================
+                 COURSES
+                 ============================================= -->
+
+            <div class="management-card">
+
+
+                <div class="management-top">
+
+
+                    <div class="management-icon blue">
+
+                        📚
+
+                    </div>
+
+
+                    <span class="arrow">
+
+                        →
+
+                    </span>
+
+
+                </div>
+
+
+                <h3>
+                    Course Management
+                </h3>
+
+
+                <p>
+
+                    Add, update, view and manage all
+                    courses and course codes.
+
+                </p>
+
+
+                <a href="/courses">
+
+                    Manage Courses →
+
+                </a>
+
+
+            </div>
+
+
+            <!-- =============================================
+                 ATTENDANCE
+                 ============================================= -->
+
+            <div class="management-card">
+
+
+                <div class="management-top">
+
+
+                    <div class="management-icon green">
+
+                        ✓
+
+                    </div>
+
+
+                    <span class="arrow">
+
+                        →
+
+                    </span>
+
+
+                </div>
+
+
+                <h3>
+                    Attendance
+                </h3>
+
+
+                <p>
+
+                    Track student and teacher attendance
+                    records efficiently.
+
+                </p>
+
+
+                <a href="/attendance">
+
+                    Manage Attendance →
+
+                </a>
+
+
+            </div>
+
+
+            <!-- =============================================
+                 MARKS
+                 ============================================= -->
+
+            <div class="management-card">
+
+
+                <div class="management-top">
+
+
+                    <div class="management-icon orange">
+
+                        ▤
+
+                    </div>
+
+
+                    <span class="arrow">
+
+                        →
+
+                    </span>
+
+
+                </div>
+
+
+                <h3>
+                    Marks & Results
+                </h3>
+
+
+                <p>
+
+                    Record marks, calculate grades and
+                    manage academic performance.
+
+                </p>
+
+
+                <a href="/marks">
+
+                    Manage Marks →
+
+                </a>
+
+
+            </div>
+
+
+        </div>
+
+
+    </section>
+
+
+</main>
+
+
+<!-- =========================================================
+     PROFILE DROPDOWN JAVASCRIPT
+     ========================================================= -->
+
+<script>
+
+    /* =====================================================
+       GET PROFILE ELEMENTS
+       ===================================================== */
+
+    const profileMenu =
+        document.getElementById("profileMenu");
+
+    const profileClick =
+        document.getElementById("profileClick");
+
+
+    /* =====================================================
+       CLICK ADMIN / PROFILE
+       ===================================================== */
+
+    profileClick.addEventListener(
+        "click",
+        function(event) {
+
+            /*
+             * Prevent click from reaching document.
+             */
+
+            event.stopPropagation();
+
+
+            /*
+             * Open / close dropdown.
+             */
+
+            profileMenu.classList.toggle("open");
+
+        }
+    );
+
+
+    /* =====================================================
+       CLICK INSIDE PROFILE
+       ===================================================== */
+
+    profileMenu.addEventListener(
+        "click",
+        function(event) {
+
+            /*
+             * Keep dropdown open while clicking
+             * inside the profile area.
+             */
+
+            event.stopPropagation();
+
+        }
+    );
+
+
+    /* =====================================================
+       CLICK OUTSIDE
+       ===================================================== */
+
+    document.addEventListener(
+        "click",
+        function() {
+
+            /*
+             * Close dropdown when clicking
+             * anywhere outside profile.
+             */
+
+            profileMenu.classList.remove("open");
+
+        }
+    );
+
+</script>
+
+
+</body>
+
+</html>

@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>My Profile</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 30px;
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            color: #172033;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 30px auto;
+            background: white;
+            padding: 35px;
+            border-radius: 14px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.10);
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            gap: 15px;
+        }
+
+        .header-left h1 {
+            margin: 0;
+            font-size: 30px;
+        }
+
+        .header-left p {
+            margin: 7px 0 0;
+            color: #6b7280;
+        }
+
+        .back-btn {
+            padding: 12px 20px;
+            background: #374151;
+            color: white;
+            text-decoration: none;
+            border-radius: 7px;
+            font-weight: bold;
+        }
+
+        .back-btn:hover {
+            background: #111827;
+        }
+
+        /* ==========================
+           PROFILE HEADER
+           ========================== */
+
+        .profile-header {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            padding: 25px;
+            margin-bottom: 30px;
+            background: #f8faff;
+            border: 1px solid #e5e7eb;
+            border-radius: 12px;
+        }
+
+        .profile-icon {
+            width: 75px;
+            height: 75px;
+            border-radius: 50%;
+            background: #2563eb;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 34px;
+        }
+
+        .profile-header h2 {
+            margin: 0 0 5px;
+        }
+
+        .profile-header p {
+            margin: 0;
+            color: #6b7280;
+        }
+
+        /* ==========================
+           DETAILS
+           ========================== */
+
+        .section-title {
+            margin-bottom: 18px;
+        }
+
+        .section-title h2 {
+            margin: 0;
+            font-size: 21px;
+        }
+
+        .section-title p {
+            margin: 5px 0 0;
+            color: #6b7280;
+            font-size: 14px;
+        }
+
+        .details-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+        }
+
+        .detail-card {
+            padding: 20px;
+            background: #ffffff;
+            border: 1px solid #e5e7eb;
+            border-radius: 10px;
+            min-height: 105px;
+        }
+
+        .detail-label {
+            display: block;
+            color: #6b7280;
+            font-size: 13px;
+            font-weight: bold;
+            margin-bottom: 9px;
+            text-transform: uppercase;
+        }
+
+        .detail-value {
+            display: block;
+            font-size: 17px;
+            font-weight: 600;
+            color: #172033;
+            word-break: break-word;
+        }
+
+        .role {
+            display: inline-block;
+            padding: 6px 13px;
+            background: #dbeafe;
+            color: #1d4ed8;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        /* ==========================
+           ACTION BUTTONS
+           ========================== */
+
+        .actions {
+            margin-top: 30px;
+            display: flex;
+            gap: 12px;
+        }
+
+        .action-btn {
+            display: inline-block;
+            padding: 13px 20px;
+            border-radius: 7px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .password-btn {
+            background: #2563eb;
+            color: white;
+        }
+
+        .password-btn:hover {
+            background: #1d4ed8;
+        }
+
+        .dashboard-btn {
+            background: #e5e7eb;
+            color: #374151;
+        }
+
+        .dashboard-btn:hover {
+            background: #d1d5db;
+        }
+
+        /* ==========================
+           RESPONSIVE
+           ========================== */
+
+        @media (max-width: 800px) {
+
+            .details-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+        }
+
+        @media (max-width: 600px) {
+
+            body {
+                padding: 15px;
+            }
+
+            .container {
+                padding: 20px;
+                margin: 10px auto;
+            }
+
+            .header {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .back-btn {
+                text-align: center;
+            }
+
+            .profile-header {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .details-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .actions {
+                flex-direction: column;
+            }
+
+            .action-btn {
+                text-align: center;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- ==========================
+         HEADER
+         ========================== -->
+
+    <div class="header">
+
+        <div class="header-left">
+
+            <h1>My Profile</h1>
+
+            <p>
+                View your personal account details
+            </p>
+
+        </div>
+
+        <a th:href="@{/dashboard}"
+           class="back-btn">
+
+            ← Dashboard
+
+        </a>
+
+    </div>
+
+
+    <!-- ==========================
+         PROFILE HEADER
+         ========================== -->
+
+    <div class="profile-header">
+
+        <div class="profile-icon">
+            👤
+        </div>
+
+        <div>
+
+            <h2 th:text="${user.name}">
+                Administrator
+            </h2>
+
+            <p th:text="${user.email}">
+                admin
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- ==========================
+         PERSONAL DETAILS
+         ========================== -->
+
+    <div class="section-title">
+
+        <h2>
+            Personal Details
+        </h2>
+
+        <p>
+            Your registered account information
+        </p>
+
+    </div>
+
+
+    <!-- 6 COLUMNS / DETAILS -->
+
+    <div class="details-grid">
+
+
+        <!-- 1. FULL NAME -->
+
+        <div class="detail-card">
+
+            <span class="detail-label">
+                Full Name
+            </span>
+
+            <span class="detail-value"
+                  th:text="${user.name}">
+                Administrator
+            </span>
+
+        </div>
+
+
+        <!-- 2. USERNAME / EMAIL -->
+
+        <div class="detail-card">
+
+            <span class="detail-label">
+                Username
+            </span>
+
+            <span class="detail-value"
+                  th:text="${user.email}">
+                admin
+            </span>
+
+        </div>
+
+
+        <!-- 3. ROLE -->
+
+        <div class="detail-card">
+
+            <span class="detail-label">
+                Role
+            </span>
+
+            <span class="role"
+                  th:text="${user.role}">
+                ADMIN
+            </span>
+
+        </div>
+
+
+        <!-- 4. ACCOUNT TYPE -->
+
+        <div class="detail-card">
+
+            <span class="detail-label">
+                Account Type
+            </span>
+
+            <span class="detail-value">
+                Administrator
+            </span>
+
+        </div>
+
+
+        <!-- 5. LOGIN USERNAME -->
+
+        <div class="detail-card">
+
+            <span class="detail-label">
+                Login ID
+            </span>
+
+            <span class="detail-value"
+                  th:text="${user.email}">
+                admin
+            </span>
+
+        </div>
+
+
+        <!-- 6. ACCOUNT STATUS -->
+
+        <div class="detail-card">
+
+            <span class="detail-label">
+                Account Status
+            </span>
+
+            <span class="role">
+                Active
+            </span>
+
+        </div>
+
+    </div>
+
+
+    <!-- ==========================
+         ACTIONS
+         ========================== -->
+
+    <div class="actions">
+
+        <a th:href="@{/change-password}"
+           class="action-btn password-btn">
+
+            🔒 Change Password
+
+        </a>
+
+
+        <a th:href="@{/dashboard}"
+           class="action-btn dashboard-btn">
+
+            ← Back to Dashboard
+
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>

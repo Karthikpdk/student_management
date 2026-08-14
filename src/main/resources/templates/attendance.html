@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Attendance Records</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 30px;
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f4f6f9;
+            color: #1f2937;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1400px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,.10);
+        }
+
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        h1 {
+            margin: 0;
+            color: #172554;
+            font-size: 30px;
+        }
+
+        .header-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .dashboard-btn,
+        .add-btn {
+            padding: 12px 20px;
+            border-radius: 7px;
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .dashboard-btn {
+            background: #374151;
+        }
+
+        .dashboard-btn:hover {
+            background: #111827;
+        }
+
+        .add-btn {
+            background: #2563eb;
+        }
+
+        .add-btn:hover {
+            background: #1d4ed8;
+        }
+
+        .message {
+            padding: 13px 16px;
+            border-radius: 7px;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+
+        .success {
+            background: #dcfce7;
+            color: #166534;
+            border: 1px solid #bbf7d0;
+        }
+
+        .error {
+            background: #fee2e2;
+            color: #991b1b;
+            border: 1px solid #fecaca;
+        }
+
+        .table-container {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            min-width: 1050px;
+            border-collapse: collapse;
+        }
+
+        thead th {
+            background: #172554;
+            color: white;
+            padding: 14px;
+            text-align: left;
+            white-space: nowrap;
+        }
+
+        tbody td {
+            padding: 14px;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        tbody tr:hover {
+            background: #f8fafc;
+        }
+
+        .number {
+            font-weight: bold;
+            color: #64748b;
+        }
+
+        .student-id {
+            font-weight: bold;
+            color: #172554;
+        }
+
+        .student-name {
+            font-weight: 600;
+        }
+
+        .course-code {
+            font-weight: bold;
+            color: #2563eb;
+        }
+
+        .course-name {
+            font-weight: 500;
+        }
+
+        .date {
+            white-space: nowrap;
+            color: #475569;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 6px 13px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .present {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .absent {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .late {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .unknown {
+            background: #e5e7eb;
+            color: #374151;
+        }
+
+        .actions {
+            display: flex;
+            gap: 8px;
+            white-space: nowrap;
+        }
+
+        .edit-btn,
+        .delete-btn {
+            padding: 7px 13px;
+            border-radius: 6px;
+            color: white;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .edit-btn {
+            background: #2563eb;
+        }
+
+        .delete-btn {
+            background: #dc2626;
+        }
+
+        .edit-btn:hover {
+            background: #1d4ed8;
+        }
+
+        .delete-btn:hover {
+            background: #b91c1c;
+        }
+
+        .no-records {
+            text-align: center;
+            padding: 50px 20px;
+            color: #64748b;
+        }
+
+        .no-records h2 {
+            color: #374151;
+        }
+
+        .no-records a {
+            display: inline-block;
+            padding: 11px 18px;
+            background: #2563eb;
+            color: white;
+            text-decoration: none;
+            border-radius: 7px;
+            font-weight: bold;
+        }
+
+        @media(max-width:700px) {
+
+            body {
+                padding: 15px;
+            }
+
+            .container {
+                padding: 20px;
+            }
+
+            .page-header {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .header-buttons {
+                flex-direction: column;
+            }
+
+            .dashboard-btn,
+            .add-btn {
+                text-align: center;
+            }
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="page-header">
+
+        <h1>Attendance Records</h1>
+
+        <div class="header-buttons">
+
+            <a th:href="@{/dashboard}"
+               class="dashboard-btn">
+                ← Dashboard
+            </a>
+
+            <a th:href="@{/attendance/add}"
+               class="add-btn">
+                + Add Attendance
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <div class="message success"
+         th:if="${success != null}"
+         th:text="${success}">
+    </div>
+
+
+    <div class="message error"
+         th:if="${error != null}"
+         th:text="${error}">
+    </div>
+
+
+    <div class="table-container"
+         th:if="${attendances != null and !#lists.isEmpty(attendances)}">
+
+        <table>
+
+            <thead>
+
+            <tr>
+
+                <th>#</th>
+                <th>Student Roll No</th>
+                <th>Student Name</th>
+                <th>Course Code</th>
+                <th>Course Name</th>
+                <th>Attendance Date</th>
+                <th>Status</th>
+                <th>Actions</th>
+
+            </tr>
+
+            </thead>
+
+            <tbody>
+
+            <tr th:each="attendance, stat : ${attendances}">
+
+                <td class="number"
+                    th:text="${stat.count}">
+                    1
+                </td>
+
+                <td class="student-id"
+                    th:text="${attendance.studentId}">
+                    101
+                </td>
+
+                <td class="student-name"
+                    th:text="${attendance.studentName}">
+                    Student Name
+                </td>
+
+                <td class="course-code"
+                    th:text="${attendance.courseCode}">
+                    SMSC001
+                </td>
+
+                <td class="course-name"
+                    th:text="${attendance.courseName}">
+                    Introduction to Computer Science
+                </td>
+
+                <td class="date"
+                    th:text="${attendance.date}">
+                    2026-08-14
+                </td>
+
+                <td>
+
+                    <span class="status"
+                          th:classappend="${attendance.status == 'Present' ? 'present' :
+                                           attendance.status == 'Absent' ? 'absent' :
+                                           attendance.status == 'Late' ? 'late' :
+                                           'unknown'}"
+                          th:text="${attendance.status}">
+                        Present
+                    </span>
+
+                </td>
+
+                <td>
+
+                    <div class="actions">
+
+                        <a th:href="@{/attendance/edit/{id}(id=${attendance.id})}"
+                           class="edit-btn">
+                            Edit
+                        </a>
+
+                        <a th:href="@{/attendance/delete/{id}(id=${attendance.id})}"
+                           class="delete-btn"
+                           onclick="return confirm('Are you sure you want to delete this attendance record?');">
+                            Delete
+                        </a>
+
+                    </div>
+
+                </td>
+
+            </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+
+    <div class="no-records"
+         th:if="${attendances == null or #lists.isEmpty(attendances)}">
+
+        <h2>No Attendance Records</h2>
+
+        <p>No attendance has been recorded yet.</p>
+
+        <a th:href="@{/attendance/add}">
+            + Add First Attendance
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>

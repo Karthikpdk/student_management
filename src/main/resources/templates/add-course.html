@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Add Course</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #eef2ff, #f8fafc);
+            padding: 40px;
+        }
+
+        .container {
+            max-width: 750px;
+            margin: auto;
+        }
+
+        /* TOP HEADER */
+
+        .top-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            gap: 15px;
+        }
+
+        .page-title {
+            color: #1e293b;
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        /* BACK TO COURSE BUTTON */
+
+        .back-course-btn {
+            display: inline-block;
+            text-decoration: none;
+            background: #1f2937;
+            color: white;
+            padding: 11px 18px;
+            border-radius: 8px;
+            font-weight: bold;
+            transition: 0.2s;
+            white-space: nowrap;
+        }
+
+        .back-course-btn:hover {
+            background: #111827;
+            color: white;
+            transform: translateY(-1px);
+        }
+
+        .card {
+            background: white;
+            padding: 35px;
+            border-radius: 18px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.10);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            color: #1e293b;
+            margin-bottom: 8px;
+        }
+
+        .header p {
+            color: #64748b;
+        }
+
+        .form-group {
+            margin-bottom: 22px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #334155;
+        }
+
+        select,
+        input {
+            width: 100%;
+            padding: 13px 15px;
+            border: 1px solid #cbd5e1;
+            border-radius: 9px;
+            font-size: 15px;
+            background: white;
+        }
+
+        select:focus,
+        input:focus {
+            outline: none;
+            border-color: #4f46e5;
+            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.10);
+        }
+
+        input[readonly] {
+            background: #f1f5f9;
+            cursor: not-allowed;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 12px;
+            margin-top: 30px;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 14px;
+            border: none;
+            border-radius: 9px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            text-decoration: none;
+            text-align: center;
+        }
+
+        .save-btn {
+            background: #4f46e5;
+            color: white;
+        }
+
+        .save-btn:hover {
+            background: #4338ca;
+        }
+
+        .cancel-btn {
+            background: #e2e8f0;
+            color: #334155;
+        }
+
+        .cancel-btn:hover {
+            background: #cbd5e1;
+        }
+
+        /* MOBILE */
+
+        @media (max-width: 700px) {
+
+            body {
+                padding: 20px;
+            }
+
+            .top-header {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .back-course-btn {
+                text-align: center;
+            }
+
+            .card {
+                padding: 25px 20px;
+            }
+
+            .buttons {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- TOP HEADER -->
+
+    <div class="top-header">
+
+        <div class="page-title">
+            Course Management
+        </div>
+
+        <!-- BACK TO COURSES -->
+
+        <a th:href="@{/courses}"
+           class="back-course-btn">
+
+            ← Back to Courses
+
+        </a>
+
+    </div>
+
+
+    <!-- COURSE FORM CARD -->
+
+    <div class="card">
+
+        <div class="header">
+
+            <h1>Add New Course</h1>
+
+            <p>
+                Enter the course details below
+            </p>
+
+        </div>
+
+
+        <!-- COURSE FORM -->
+
+        <form th:action="@{/courses/save}"
+              th:object="${course}"
+              method="post">
+
+
+            <!-- COURSE NUMBER -->
+
+            <div class="form-group">
+
+                <label for="courseNumber">
+                    Course Number
+                </label>
+
+                <select id="courseNumber"
+                        name="courseNumber"
+                        required>
+
+                    <option value="">
+                        Select Course Number
+                    </option>
+
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                    <option value="4">4</option>
+                    <option value="5">5</option>
+                    <option value="6">6</option>
+                    <option value="7">7</option>
+                    <option value="8">8</option>
+                    <option value="9">9</option>
+                    <option value="10">10</option>
+
+                </select>
+
+            </div>
+
+
+            <!-- COURSE -->
+
+            <div class="form-group">
+
+                <label for="courseName">
+                    Course
+                </label>
+
+                <select id="courseName"
+                        th:field="*{courseName}"
+                        onchange="updateCourseCode()"
+                        required>
+
+                    <option value="">
+                        Select Course
+                    </option>
+
+                    <option value="Introduction to Computer Science"
+                            data-code="SMSC001">
+                        Course Code: SMSC001 - Introduction to Computer Science
+                    </option>
+
+                    <option value="Programming Fundamentals"
+                            data-code="SMSC002">
+                        Course Code: SMSC002 - Programming Fundamentals
+                    </option>
+
+                    <option value="Data Structures"
+                            data-code="SMSC003">
+                        Course Code: SMSC003 - Data Structures
+                    </option>
+
+                    <option value="Object Oriented Programming"
+                            data-code="SMSC004">
+                        Course Code: SMSC004 - Object Oriented Programming
+                    </option>
+
+                    <option value="Database Management Systems"
+                            data-code="SMSC005">
+                        Course Code: SMSC005 - Database Management Systems
+                    </option>
+
+                    <option value="Operating Systems"
+                            data-code="SMSC006">
+                        Course Code: SMSC006 - Operating Systems
+                    </option>
+
+                    <option value="Computer Networks"
+                            data-code="SMSC007">
+                        Course Code: SMSC007 - Computer Networks
+                    </option>
+
+                    <option value="Software Engineering"
+                            data-code="SMSC008">
+                        Course Code: SMSC008 - Software Engineering
+                    </option>
+
+                    <option value="Web Development"
+                            data-code="SMSC009">
+                        Course Code: SMSC009 - Web Development
+                    </option>
+
+                    <option value="Java Programming"
+                            data-code="SMSC010">
+                        Course Code: SMSC010 - Java Programming
+                    </option>
+
+                    <option value="Python Programming"
+                            data-code="SMSC011">
+                        Course Code: SMSC011 - Python Programming
+                    </option>
+
+                    <option value="Artificial Intelligence"
+                            data-code="SMSC012">
+                        Course Code: SMSC012 - Artificial Intelligence
+                    </option>
+
+                    <option value="Machine Learning"
+                            data-code="SMSC013">
+                        Course Code: SMSC013 - Machine Learning
+                    </option>
+
+                    <option value="Cloud Computing"
+                            data-code="SMSC014">
+                        Course Code: SMSC014 - Cloud Computing
+                    </option>
+
+                    <option value="Cyber Security"
+                            data-code="SMSC015">
+                        Course Code: SMSC015 - Cyber Security
+                    </option>
+
+                    <option value="Computer Graphics"
+                            data-code="SMSC016">
+                        Course Code: SMSC016 - Computer Graphics
+                    </option>
+
+                    <option value="Mobile Application Development"
+                            data-code="SMSC017">
+                        Course Code: SMSC017 - Mobile Application Development
+                    </option>
+
+                    <option value="Internet of Things"
+                            data-code="SMSC018">
+                        Course Code: SMSC018 - Internet of Things
+                    </option>
+
+                    <option value="Big Data Analytics"
+                            data-code="SMSC019">
+                        Course Code: SMSC019 - Big Data Analytics
+                    </option>
+
+                    <option value="DevOps"
+                            data-code="SMSC020">
+                        Course Code: SMSC020 - DevOps
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <!-- COURSE CODE -->
+
+            <div class="form-group">
+
+                <label for="courseCode">
+                    Course Code
+                </label>
+
+                <input type="text"
+                       id="courseCode"
+                       th:field="*{courseCode}"
+                       readonly
+                       placeholder="Course code will appear automatically">
+
+            </div>
+
+
+            <!-- DURATION -->
+
+            <div class="form-group">
+
+                <label for="duration">
+                    Duration
+                </label>
+
+                <select id="duration"
+                        th:field="*{duration}"
+                        required>
+
+                    <option value="">
+                        Select Duration
+                    </option>
+
+                    <option value="3 Months">
+                        3 Months
+                    </option>
+
+                    <option value="6 Months">
+                        6 Months
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <!-- BUTTONS -->
+
+            <div class="buttons">
+
+                <!-- SAVE -->
+
+                <button type="submit"
+                        class="btn save-btn">
+
+                    Save Course
+
+                </button>
+
+
+                <!-- CANCEL -->
+
+                <a th:href="@{/courses}"
+                   class="btn cancel-btn">
+
+                    Cancel
+
+                </a>
+
+            </div>
+
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<!-- COURSE CODE JAVASCRIPT -->
+
+<script>
+
+    function updateCourseCode() {
+
+        const courseSelect =
+            document.getElementById("courseName");
+
+        const selectedOption =
+            courseSelect.options[courseSelect.selectedIndex];
+
+        const courseCode =
+            selectedOption.getAttribute("data-code");
+
+        document.getElementById("courseCode").value =
+            courseCode || "";
+
+    }
+
+</script>
+
+</body>
+
+</html>
